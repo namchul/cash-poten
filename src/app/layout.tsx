@@ -35,11 +35,20 @@ export const metadata: Metadata = {
     siteName: "캐시포텐",
     locale: "ko_KR",
     type: "website",
+    images: [
+      {
+        url: "/icons/og.png",
+        width: 1200,
+        height: 630,
+        alt: "캐시포텐 - 걷고, 열고, 모으는 리워드",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "캐시포텐 | 걷고, 열고, 모으는 리워드",
     description: "걸음 적립 + 보물상자 + 데일리 미션으로 캐시 모으기",
+    images: ["/icons/og.png"],
   },
 };
 
