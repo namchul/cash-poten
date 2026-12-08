@@ -228,8 +228,9 @@ function RouletteCard() {
       />
 
       <div className="relative mx-auto mt-3" style={{ width: WHEEL_SIZE, height: WHEEL_SIZE }}>
-        <div className="absolute left-1/2 top-[-6px] z-10 -translate-x-1/2 text-[22px]" aria-hidden>
-          🔻
+        <div className="absolute left-1/2 top-[-10px] z-10 -translate-x-1/2" aria-hidden>
+          <span className="absolute left-1/2 top-0 h-0 w-0 -translate-x-1/2 border-x-[13px] border-t-[21px] border-x-transparent border-t-white" />
+          <span className="absolute left-1/2 top-[3px] h-0 w-0 -translate-x-1/2 border-x-[9px] border-t-[15px] border-x-transparent border-t-ink" />
         </div>
         <div
           className="relative h-full w-full rounded-full shadow-[0_8px_24px_rgba(240,140,0,0.25)]"
