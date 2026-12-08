@@ -109,6 +109,7 @@ type CashPotenContextValue = {
   spinRoulette: () => EarnResult & { index: number };
   claimPartner: (id: string) => EarnResult;
   redeem: (item: StoreItem) => EarnResult & { coupon?: Coupon };
+  addDemoCash: (amount?: number) => EarnResult;
   resetAll: () => void;
   setNickname: (name: string) => void;
 };
@@ -373,6 +374,15 @@ export function CashPotenProvider({ children }: { children: React.ReactNode }) {
     [],
   );
 
+  const addDemoCash = useCallback(
+    (amount = 1500): EarnResult => {
+      const next = pushEarn(stateRef.current, amount, "데모 캐시 충전(테스트용)");
+      setState(next);
+      return { ok: true, amount, message: `테스트용 캐시 +${amount} 충전` };
+    },
+    [pushEarn],
+  );
+
   const resetAll = useCallback(() => {
     const fresh = initialState();
     setState(fresh);
@@ -414,6 +424,7 @@ export function CashPotenProvider({ children }: { children: React.ReactNode }) {
       spinRoulette,
       claimPartner,
       redeem,
+      addDemoCash,
       resetAll,
       setNickname,
     }),
@@ -429,6 +440,7 @@ export function CashPotenProvider({ children }: { children: React.ReactNode }) {
       spinRoulette,
       claimPartner,
       redeem,
+      addDemoCash,
       resetAll,
       setNickname,
     ],

@@ -12,7 +12,7 @@ type InstallPromptEvent = Event & {
 };
 
 export default function MePage() {
-  const { state, ready, resetAll, setNickname } = useCashPoten();
+  const { state, ready, resetAll, setNickname, addDemoCash } = useCashPoten();
   const showToast = useToast();
   const [editing, setEditing] = useState(false);
   const [nameDraft, setNameDraft] = useState(state.nickname);
@@ -211,6 +211,20 @@ export default function MePage() {
             <p>우측 상단 ⋮ → &lsquo;앱 설치&rsquo; 또는 &lsquo;홈 화면에 추가&rsquo;</p>
           </div>
         </div>
+      </section>
+
+      <section className="rounded-3xl bg-white p-4 shadow-card ring-1 ring-line/60">
+        <h2 className="text-[15px] font-extrabold">데모 도구</h2>
+        <p className="mt-1 text-[11.5px] leading-relaxed text-sub">
+          상점 교환 흐름을 바로 체험할 수 있도록 테스트용 캐시를 충전합니다. 실제 가치가 없는 데모 캐시입니다.
+        </p>
+        <button
+          type="button"
+          onClick={() => showToast(addDemoCash(1500).message, "coin")}
+          className="tap mt-3 w-full rounded-xl bg-gold-soft py-2.5 text-[12.5px] font-bold text-[#8a5100] ring-1 ring-[#ffe3b0]"
+        >
+          데모 캐시 +1,500 충전
+        </button>
       </section>
 
       <section className="rounded-3xl bg-white p-4 shadow-card ring-1 ring-line/60">
