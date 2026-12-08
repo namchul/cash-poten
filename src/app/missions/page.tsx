@@ -32,8 +32,9 @@ function AttendanceCard() {
   const { state, today, checkIn } = useCashPoten();
   const showToast = useToast();
   const checked = state.attendance.lastDate === today;
-  const nextStreak = state.attendance.lastDate === today ? state.attendance.streak : state.attendance.streak + 1;
-  const cycleDay = ((nextStreak - 1) % 7) + 1; // 1~7
+  // 이미 출석한 날의 순번(1~7)과, 지금 받을 수 있는(또는 다음) 날의 순번
+  const doneCycleDay = ((state.attendance.streak - 1) % 7 + 7) % 7 + 1;
+  const nextDay = checked ? (doneCycleDay % 7) + 1 : (state.attendance.streak % 7) + 1;
 
   const handle = () => {
     const result = checkIn();
@@ -51,8 +52,8 @@ function AttendanceCard() {
       <div className="mt-3 grid grid-cols-7 gap-1.5">
         {ATTENDANCE_REWARDS.map((reward, i) => {
           const day = i + 1;
-          const passed = checked ? day <= cycleDay : day < cycleDay;
-          const isToday = day === cycleDay;
+          const passed = checked ? day <= doneCycleDay : day < nextDay;
+          const isToday = day === nextDay;
           return (
             <div
               key={day}
@@ -60,6 +61,8 @@ function AttendanceCard() {
                 passed
                   ? "bg-gold-soft"
                   : isToday
+                    ? "bg-gold-soft ring-2 ring-gold"
+                    : isToday
                     ? "bg-gold-soft ring-2 ring-gold"
                     : "bg-[#fafbfd] ring-1 ring-line/60"
               }`}
@@ -78,7 +81,7 @@ function AttendanceCard() {
       <div className="mt-3 flex items-center gap-2">
         <div className="flex-1 rounded-xl bg-[#fafbfd] px-3 py-2 text-[11.5px] font-semibold text-sub">
           연속 <span className="text-ink">{state.attendance.streak}일</span> · 다음 보상{" "}
-          <span className="text-gold-dark">+{ATTENDANCE_REWARDS[cycleDay - 1]}캐시</span>
+          <span className="text-gold-dark">+{ATTENDANCE_REWARDS[nextDay - 1]}캐시</span>
         </div>
         <button
           type="button"
