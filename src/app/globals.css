@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #ffb020;
+  --gold-dark: #f08c00;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-[#eef0f5] text-ink antialiased;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Malgun Gothic",
+    "맑은 고딕", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  overscroll-behavior-y: none;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .cash-number {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .coin-shine {
+    background: linear-gradient(145deg, #ffd877 0%, #ffb020 45%, #f08c00 100%);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), inset 0 -3px 6px rgba(160, 90, 0, 0.25);
+  }
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+  .tap {
+    @apply transition-transform duration-150 active:scale-[0.97];
+  }
+}
+
+/* 홈 상단 그라데이션 */
+.hero-bg {
+  background:
+    radial-gradient(120% 90% at 50% -10%, #fff6e3 0%, #fffdf8 42%, #ffffff 70%),
+    linear-gradient(180deg, #fffaf0 0%, #ffffff 100%);
+}
+
+.gauge-track {
+  stroke: #f1f3f7;
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shake,
+  .animate-bob,
+  .animate-pulseRing,
+  .animate-spinGlow,
+  .animate-coinfly,
+  .animate-confetti {
+    animation: none !important;
+  }
+}

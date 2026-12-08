@@ -1,0 +1,45 @@
+{
+  "name": "캐시포텐 - 걷고, 열고, 모으는 리워드",
+  "short_name": "캐시포텐",
+  "description": "만보기 걸음 적립, 보물상자, 출석·퀴즈·룰렛 미션으로 캐시를 모아 기프티콘으로 교환하는 리워드 앱",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffdf8",
+  "theme_color": "#ffb020",
+  "categories": ["lifestyle", "health", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "미션 하러 가기",
+      "short_name": "미션",
+      "url": "/missions"
+    },
+    {
+      "name": "기프티콘 상점",
+      "short_name": "상점",
+      "url": "/store"
+    }
+  ]
+}
